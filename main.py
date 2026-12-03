@@ -19,6 +19,13 @@ import sys
 
 EXCUSE = "I got stuck behind a hearse, and it felt wrong to overtake."
 
+# Gate self-check: the entry must be UTF-8 text of 1 to 140 characters,
+# a single line, not only white space — refuse to write anything else.
+assert 1 <= len(EXCUSE) <= 140, "excuse outside the 1-140 character gate"
+assert "\n" not in EXCUSE and "\r" not in EXCUSE, "excuse must be one line"
+assert EXCUSE.strip(), "excuse must not be only white space"
+EXCUSE.encode("utf-8")
+
 
 def _clear_contents(path):
     """Remove only the contents of path, never path itself."""
